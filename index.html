@@ -2,41 +2,17 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>A8PORN</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#100d0a;color:#fff7e9;font:16px system-ui,sans-serif}
-button{font:inherit;color:inherit;cursor:pointer}
-button:focus-visible{outline:2px solid #ffd27c;outline-offset:3px}
-[hidden]{display:none!important}
-main{max-width:540px;margin:auto;padding:20px 14px 105px}
-.tabs,nav{display:flex;justify-content:space-around;gap:4px}
-.tabs button,nav button{border:0;background:none;padding:12px 5px;color:#c9bfb3}
-button[aria-pressed=true]{color:#ffd27c;font-weight:700}
-nav{position:fixed;bottom:calc(12px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(94%,510px);background:#211b17;border:1px solid #67513c;border-radius:40px;padding:4px}
-nav b{display:block;font-size:19px}
-.player{position:relative;min-height:44vh;display:grid;place-items:center;background:radial-gradient(ellipse,#4a3425,transparent 72%)}
-video{width:100%;max-height:48vh;background:#000;border-radius:12px}
-.actions{display:flex;justify-content:flex-end;gap:8px;margin-top:8px}
-.pill,.actions button{border:1px solid #6f5639;border-radius:12px;background:#251c14;padding:9px 12px}
-.cta{width:100%;text-align:left;color:#ffd27c}
-p,small{color:#d2c7b9}
-.podium{display:flex;align-items:end;gap:8px;text-align:center;margin:30px 0}
-.podium article{flex:1}
-.medal{display:grid;place-items:center;height:90px;margin-top:8px;border-radius:10px;background:linear-gradient(#b4bbc7,#2b2621);font-size:32px}
-.first .medal{height:125px;background:linear-gradient(#efbd59,#372614)}
-.third .medal{height:68px;background:linear-gradient(#bd805d,#332018)}
-.row{display:flex;justify-content:space-between;gap:10px;padding:16px 4px;border-bottom:1px solid #3b3026}
-dialog{width:min(90%,400px);color:inherit;background:#211710;border:1px solid #aa814e;border-radius:20px;text-align:center;padding:26px}
-dialog::backdrop{background:#100d0a}
-.logo{margin:0;color:#ffd27c;font-size:48px;text-shadow:0 0 32px #bf7e38}
+*{box-sizing:border-box}body{margin:0;background:#100d0a;color:#fff7e9;font:16px system-ui,sans-serif}button{font:inherit;color:inherit;cursor:pointer}button:focus-visible{outline:2px solid #ffd27c;outline-offset:3px}[hidden]{display:none!important}main,#status{max-width:540px;margin:auto;padding:20px 14px 105px}.tabs,nav{display:flex;justify-content:space-around;gap:4px}.tabs button,nav button{border:0;background:none;padding:12px 5px;color:#c9bfb3}button[aria-pressed=true]{color:#ffd27c;font-weight:700}nav{position:fixed;bottom:calc(12px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(94%,510px);background:#211b17;border:1px solid #67513c;border-radius:40px;padding:4px}nav b{display:block;font-size:19px}.player{min-height:44vh;display:grid;place-items:center;background:radial-gradient(ellipse,#4a3425,transparent 72%)}video{width:100%;max-height:48vh;background:#000;border-radius:12px}.actions{display:flex;justify-content:flex-end;gap:8px;margin-top:8px}.pill,.actions button{border:1px solid #6f5639;border-radius:12px;background:#251c14;padding:9px 12px}.cta{width:100%;text-align:left;color:#ffd27c}p,small{color:#d2c7b9}.podium{display:flex;align-items:end;gap:8px;text-align:center;margin:30px 0}.podium article{flex:1}.medal{display:grid;place-items:center;height:90px;margin-top:8px;border-radius:10px;background:linear-gradient(#b4bbc7,#2b2621);font-size:32px}.first .medal{height:125px;background:linear-gradient(#efbd59,#372614)}.third .medal{height:68px;background:linear-gradient(#bd805d,#332018)}.row{display:flex;justify-content:space-between;gap:10px;padding:16px 4px;border-bottom:1px solid #3b3026}dialog{width:min(90%,400px);color:inherit;background:#211710;border:1px solid #aa814e;border-radius:20px;text-align:center;padding:26px}dialog::backdrop{background:#100d0a}.logo{margin:0;color:#ffd27c;font-size:48px;text-shadow:0 0 32px #bf7e38}.profile{display:flex;align-items:center;gap:14px;overflow-wrap:anywhere}.avatar{width:64px;height:64px;flex:0 0 64px;border-radius:50%;object-fit:cover;background:#4a3425}.fallback{display:grid;place-items:center;font-size:26px}
 </style>
+<script src="https://telegram.org/js/telegram-web-app.js" defer></script>
 </head>
 <body>
+<p id="status" role="status">正在验证 Telegram 登录…</p>
 <dialog id="gate" aria-labelledby="brand">
   <h1 class="logo" id="brand">A8PORN</h1>
-  <p>精品黄片</p>
   <p>仅限年满 18 岁且达到当地法定年龄的人士访问。</p>
   <button class="pill" id="enter">我已成年，进入</button>
 </dialog>
@@ -46,13 +22,9 @@ dialog::backdrop{background:#100d0a}
       <button>关注</button><button aria-pressed="true">精选</button><button>最新</button><button>热播</button>
     </div>
     <div class="player">
-      <video id="video" controls playsinline preload="none" aria-label="示例视频"
-        src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4"></video>
+      <video id="video" controls playsinline preload="none" aria-label="示例视频" data-src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4"></video>
     </div>
-    <div class="actions">
-      <button id="like" aria-pressed="false">♥ 点赞</button>
-      <button id="save" aria-pressed="false">★ 收藏</button>
-    </div>
+    <div class="actions"><button id="like" aria-pressed="false">♥ 点赞</button><button id="save" aria-pressed="false">★ 收藏</button></div>
     <h2 id="title">精选 · 示例影片</h2>
     <p>这里会显示你的影片简介。目前播放的是普通测试视频。</p>
     <button class="pill cta" id="watch">▶ 观看示例影片</button>
@@ -60,66 +32,115 @@ dialog::backdrop{background:#100d0a}
   <section id="theater" hidden><h1>剧场</h1><p>影片目录待添加。</p></section>
   <section id="topics" hidden><h1>专题</h1><p>专题内容待添加。</p></section>
   <section id="ranking" hidden>
-    <h1>排行榜</h1>
-    <small>热播榜 · 演示数据</small>
-    <div class="podium">
-      <article>影片 B<div class="medal">2</div></article>
-      <article class="first">♛ 影片 A<div class="medal">1</div></article>
-      <article class="third">影片 C<div class="medal">3</div></article>
-    </div>
+    <h1>排行榜</h1><small>热播榜 · 演示数据</small>
+    <div class="podium"><article>影片 B<div class="medal">2</div></article><article class="first">♛ 影片 A<div class="medal">1</div></article><article class="third">影片 C<div class="medal">3</div></article></div>
     <div class="row"><span>4　影片 D</span><small>3,420 次播放</small></div>
     <div class="row"><span>5　影片 E</span><small>2,810 次播放</small></div>
+  </section>
+  <section id="profile" hidden>
+    <h1>我的</h1>
+    <div class="profile">
+      <span id="initial" class="avatar fallback" aria-hidden="true"></span>
+      <img id="avatar" class="avatar" alt="Telegram 头像" referrerpolicy="no-referrer" hidden>
+      <div><strong id="name"></strong><br><small id="username"></small></div>
+    </div>
+    <p>已通过 Telegram 身份验证</p>
   </section>
   <nav aria-label="底部导航">
     <button data-page="home" aria-pressed="true"><b aria-hidden="true">⌂</b>首页</button>
     <button data-page="theater"><b aria-hidden="true">▶</b>剧场</button>
     <button data-page="topics"><b aria-hidden="true">▦</b>专题</button>
     <button data-page="ranking"><b aria-hidden="true">♛</b>排行榜</button>
+    <button data-page="profile"><b aria-hidden="true">●</b>我的</button>
   </nav>
 </main>
 <script>
 const get = id => document.getElementById(id);
 const video = get('video');
 const gate = get('gate');
-gate.showModal();
+const statusText = get('status');
+const authUrl = 'https://calm-art-bbee.andyngu545.workers.dev/auth';
+
 gate.addEventListener('cancel', e => e.preventDefault());
 get('enter').onclick = () => {
-  gate.close();
+  video.src = video.dataset.src;
   get('app').hidden = false;
-  document.querySelector('.tabs button[aria-pressed=true]').focus();
+  gate.close();
+  document.querySelector('.tabs button[aria-pressed="true"]').focus();
 };
 function bind(selector, onSelect) {
   const buttons = [...document.querySelectorAll(selector)];
-  buttons.forEach(button => {
-    if (!button.hasAttribute('aria-pressed')) button.setAttribute('aria-pressed','false');
+  for (const button of buttons) {
+    if (!button.hasAttribute('aria-pressed')) button.setAttribute('aria-pressed', 'false');
     button.onclick = () => {
-      buttons.forEach(b => b.setAttribute('aria-pressed', String(b === button)));
+      for (const item of buttons) item.setAttribute('aria-pressed', String(item === button));
       onSelect(button);
     };
-  });
+  }
 }
 bind('nav button', button => {
-  document.querySelectorAll('main > section').forEach(section => {
-    section.hidden = section.id !== button.dataset.page;
-  });
+  for (const section of document.querySelectorAll('main > section')) section.hidden = section.id !== button.dataset.page;
   if (button.dataset.page !== 'home') video.pause();
   window.scrollTo(0, 0);
 });
-bind('.tabs button', button => {
-  get('title').textContent = button.textContent + ' · 示例影片';
-});
-for (const [id, off, on] of [['like','♥ 点赞','♥ 已点赞'],['save','★ 收藏','★ 已收藏']]) {
-  const b = get(id);
-  b.onclick = () => {
-    const active = b.getAttribute('aria-pressed') !== 'true';
-    b.setAttribute('aria-pressed', String(active));
-    b.textContent = active ? on : off;
+bind('.tabs button', button => { get('title').textContent = button.textContent + ' · 示例影片'; });
+for (const [id, off, on] of [['like', '♥ 点赞', '♥ 已点赞'], ['save', '★ 收藏', '★ 已收藏']]) {
+  const button = get(id);
+  button.onclick = () => {
+    const active = button.getAttribute('aria-pressed') !== 'true';
+    button.setAttribute('aria-pressed', String(active));
+    button.textContent = active ? on : off;
   };
 }
 get('watch').onclick = async () => {
-  try { await video.play(); }
-  catch { get('watch').textContent = '播放失败，请检查网络后重试'; }
+  try { await video.play(); } catch { get('watch').textContent = '播放失败，请检查网络后重试'; }
 };
+function showProfile(user) {
+  const name = [user.first_name, user.last_name].filter(Boolean).join(' ') || 'Telegram 用户';
+  get('name').textContent = name;
+  get('username').textContent = user.username ? '@' + user.username : '';
+  const initial = get('initial');
+  initial.textContent = [...name][0];
+  if (!user.photo_url) return;
+  try {
+    const url = new URL(user.photo_url);
+    if (url.protocol !== 'https:') return;
+    const avatar = get('avatar');
+    avatar.onload = () => { initial.hidden = true; avatar.hidden = false; };
+    avatar.onerror = () => { avatar.hidden = true; initial.hidden = false; };
+    avatar.src = url.href;
+  } catch { /* Keep the initial when no usable photo URL is available. */ }
+}
+async function login() {
+  const tg = window.Telegram?.WebApp;
+  tg?.ready();
+  if (!tg?.initData) {
+    statusText.textContent = '请回到 Telegram，从机器人菜单打开这个小程序。';
+    return;
+  }
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 12000);
+  try {
+    const res = await fetch(authUrl, {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ initData: tg.initData }), signal: controller.signal
+    });
+    if (!res.ok) {
+      statusText.textContent = res.status === 401
+        ? '登录验证失败。请关闭小程序，然后从机器人菜单重新打开。'
+        : `登录服务暂不可用（${res.status}）。请稍后重试。`;
+      return;
+    }
+    const data = await res.json();
+    if (!data.ok || !Number.isSafeInteger(data.user?.id)) throw new Error('Invalid auth response');
+    showProfile(data.user);
+    gate.showModal();
+    statusText.hidden = true;
+  } catch {
+    statusText.textContent = '连不上登录服务。请检查网络后重新打开小程序。';
+  } finally { clearTimeout(timeout); }
+}
+window.addEventListener('DOMContentLoaded', login, { once: true });
 </script>
 </body>
 </html>
